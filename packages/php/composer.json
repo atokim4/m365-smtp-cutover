@@ -1,0 +1,58 @@
+{
+    "name": "m365-smtp-cutover/mailer",
+    "description": "Microsoft 365 SMTP basic-auth cutover: client-credentials XOAUTH2 for PHPMailer, Symfony Mailer and Laravel, plus a Microsoft Graph sendMail fallback transport",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "office365",
+        "microsoft365",
+        "smtp",
+        "xoauth2",
+        "phpmailer",
+        "symfony-mailer",
+        "laravel",
+        "microsoft-graph",
+        "5.7.139"
+    ],
+    "require": {
+        "php": ">=8.2",
+        "ext-json": "*",
+        "ext-openssl": "*"
+    },
+    "require-dev": {
+        "phpmailer/phpmailer": "^6.6 || ^7.0",
+        "symfony/mailer": "^7.3 || ^8.0",
+        "orchestra/testbench": "^11.0",
+        "phpunit/phpunit": "^12.5",
+        "phpstan/phpstan": "^2.1"
+    },
+    "suggest": {
+        "phpmailer/phpmailer": "For M365Cutover\\PHPMailer\\ClientCredentialsOAuth",
+        "symfony/mailer": "For the m365+smtp:// and m365+graph:// Symfony/Laravel transports"
+    },
+    "autoload": {
+        "psr-4": {
+            "M365Cutover\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "M365Cutover\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "M365Cutover\\Laravel\\M365MailServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "stan": "phpstan analyse --memory-limit=1G"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

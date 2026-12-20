@@ -1,0 +1,6 @@
+node_modules/
+dist/
+packages/php/vendor/
+packages/php/.phpunit.cache/
+packages/php/.phpstan-cache/
+*.log

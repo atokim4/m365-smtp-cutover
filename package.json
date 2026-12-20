@@ -1,0 +1,38 @@
+{
+  "name": "m365-smtp-cutover",
+  "version": "0.1.0",
+  "description": "Microsoft 365 SMTP basic-auth cutover kit: protocol stubs, XOAUTH2/Graph drop-ins and a doctor CLI",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "test:php": "cd packages/php && composer install --no-interaction && vendor/bin/phpunit && vendor/bin/phpstan analyse --memory-limit=1G",
+    "doctor": "node dist/doctor/cli.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "nodemailer": "10.6.8"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/nodemailer": "8.0.2",
+    "selfsigned": "5.5.0",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "m365-stub": "dist/stub/cli.js",
+    "m365-doctor": "dist/doctor/cli.js",
+    "m365-census": "dist/census/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
